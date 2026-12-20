@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, type FormEvent } from "react";
-import { ArrowUpRight, Coffee, Minus, Plus, Search, ShoppingBag, Utensils } from "lucide-react";
+import { Coffee, Minus, Plus, Search, ShoppingBag, Utensils } from "lucide-react";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import {
   categories,
@@ -16,15 +16,13 @@ export const Route = createFileRoute("/menu")({
 function MenuPage() {
   const [query, setQuery] = useState("");
   const [category, setCategory] = useState("All dishes");
-  const [showAll, setShowAll] = useState(false);
   const [selectedDish, setSelectedDish] = useState<Dish | null>(null);
   const filtered = dishes.filter((dish) => {
     const matchesText = dish.name.toLowerCase().includes(query.trim().toLowerCase());
     const matchesCategory = category === "All dishes" || dish.category === category;
     return matchesText && matchesCategory;
   });
-  const showResults = showAll || query.trim().length > 0 || category !== "All dishes";
-  const visibleDishes = showResults ? filtered : filtered.slice(0, 8);
+  const visibleDishes = filtered;
 
   return (
     <main className="content-width page-content menu-page">
@@ -66,8 +64,8 @@ function MenuPage() {
         <span>
           {query || category !== "All dishes"
             ? `${filtered.length} ${filtered.length === 1 ? "dish" : "dishes"} found`
-            : showAll ? "Our full menu" : "A few favourites to get you started"}
-          {!query && category === "All dishes" && <span> · 53 dishes</span>}
+            : "Our full menu"}
+          {!query && category === "All dishes" && <span> · 20 dishes</span>}
         </span>
         <span>Prices in NPR</span>
       </div>
@@ -82,15 +80,11 @@ function MenuPage() {
                 onClick={() => setSelectedDish(dish)}
                 aria-label={`View ${dish.name}`}
               >
-                {dish.category === "Coffee" ? (
-                  <span className="drink-image"><Coffee size={48} aria-hidden="true" /></span>
-                ) : (
-                  <img
-                    src={dish.image ?? "https://images.unsplash.com/photo-1546833999-b9f581a1996d?auto=format&fit=crop&w=800&q=80"}
-                    alt=""
-                    loading={index > 7 ? "lazy" : "eager"}
-                  />
-                )}
+                <img
+                  src={dish.image ?? "https://images.unsplash.com/photo-1546833999-b9f581a1996d?auto=format&fit=crop&w=800&q=80"}
+                  alt=""
+                  loading={index > 7 ? "lazy" : "eager"}
+                />
                 {index === 0 && !query && category === "All dishes" && (
                   <span className="dish-ribbon">Kitchen favourite</span>
                 )}
@@ -99,7 +93,6 @@ function MenuPage() {
                 <button className="dish-name" type="button" onClick={() => setSelectedDish(dish)}>
                   {dish.name}
                 </button>
-                <p>{dish.description}</p>
                 <div className="dish-card-bottom">
                   <span className="dish-price">Rs. {dish.price}<small>{dish.portions.length > 1 ? " / single" : ""}</small></span>
                   <button
@@ -122,14 +115,6 @@ function MenuPage() {
           <p>Try a different search or choose another category.</p>
           <button className="button button-outline" onClick={() => { setQuery(""); setCategory("All dishes"); }} type="button">
             Clear filters
-          </button>
-        </div>
-      )}
-
-      {!showResults && (
-        <div className="menu-more">
-          <button className="button button-outline" type="button" onClick={() => setShowAll(true)}>
-            View the full menu <ArrowUpRight size={15} aria-hidden="true" />
           </button>
         </div>
       )}
@@ -216,12 +201,7 @@ function OrderDialog({ dish, onClose }: { dish: Dish; onClose: () => void }) {
         <form className="order-form" onSubmit={submitOrder}>
           <button className="dialog-close" type="button" onClick={onClose} aria-label="Close order dialog">×</button>
           <h2>{dish.name}</h2>
-          <p className="dialog-description">{dish.description}</p>
-          {dish.category === "Coffee" ? (
-            <div className="dialog-drink-image"><Coffee size={48} aria-hidden="true" /></div>
-          ) : (
-            <img className="dialog-image" src={dish.image ?? "https://images.unsplash.com/photo-1546833999-b9f581a1996d?auto=format&fit=crop&w=1000&q=85"} alt={dish.name} />
-          )}
+          <img className="dialog-image" src={dish.image ?? "https://images.unsplash.com/photo-1546833999-b9f581a1996d?auto=format&fit=crop&w=1000&q=85"} alt={dish.name} />
           <p className="dialog-price">Rs. {portionPrice}</p>
           {dish.portions.length > 1 && (
             <div className="portion-options" role="group" aria-label="Choose portion size">
