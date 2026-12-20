@@ -51,16 +51,16 @@ export const dishes: Dish[] = [
   dish("chicken-fry", "Chicken Fry", "Fried Items", 380, "", "/menu-images/dish-02.png"),
   dish("pork-fry", "Pork Fry", "Fried Items", 400, "", "/menu-images/pasted-02.png"),
   dish("fish-fry", "Fish Fry", "Fried Items", 400, "", "/menu-images/dish-01.png"),
-  dish("veg-fried-rice", "Veg Fried Rice", "Rice & Biryani", 210, "", "/menu-images/dish-03.png"),
+  dish("veg-fried-rice", "Veg Fried Rice", "Rice & Biryani", 210, "", "/menu-images/veg-fried-rice.jpg"),
   dish("chicken-fried-rice", "Chicken Fried Rice", "Rice & Biryani", 280, "", "/menu-images/dish-04.png"),
-  dish("buff-fried-rice", "Buff Fried Rice", "Rice & Biryani", 300, "", "/menu-images/dish-05.png"),
+  dish("buff-fried-rice", "Buff Fried Rice", "Rice & Biryani", 300, "", "/menu-images/buff-fried-rice.jpg"),
   dish("egg-fried-rice", "Egg Fried Rice", "Rice & Biryani", 240, "", "/menu-images/dish-05.png"),
   dish("veg-biryani", "Veg Biryani", "Rice & Biryani", 280, "", "/menu-images/dish-06.png"),
   dish("espresso", "Espresso", "Coffee", 100, "", "/menu-images/dish-07.png"),
-  dish("americano", "Americano", "Coffee", 140, "", "/menu-images/dish-08.png"),
-  dish("cappuccino", "Cappuccino", "Coffee", 180, "", "/menu-images/dish-09.png"),
-  dish("cafe-latte", "Cafe Latte", "Coffee", 180, "", "/menu-images/dish-10.png"),
-  dish("mocha", "Mocha", "Coffee", 220, "", "/menu-images/dish-11.png"),
+  dish("americano", "Americano", "Coffee", 140, "", "/menu-images/americano.jpeg"),
+  dish("cappuccino", "Cappuccino", "Coffee", 180, "", "/menu-images/cappuccino.jpeg"),
+  dish("cafe-latte", "Cafe Latte", "Coffee", 180, "", "/menu-images/latte.jpeg"),
+  dish("mocha", "Mocha", "Coffee", 220, "", "/menu-images/mocha.jpeg"),
 ];
 
 export type OrderStatus = "New" | "Preparing" | "Served" | "Cancelled";
