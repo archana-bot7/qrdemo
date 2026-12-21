@@ -7,7 +7,7 @@ import {
   useRouterState,
 } from "@tanstack/react-router";
 import { ArrowLeft, Leaf } from "lucide-react";
-import "../styles.css";
+import appCss from "../styles.css?url";
 import { AppProvider } from "../lib/restaurant";
 
 export const Route = createRootRoute({
@@ -22,6 +22,10 @@ export const Route = createRootRoute({
       },
     ],
     links: [
+      {
+        rel: "stylesheet",
+        href: appCss,
+      },
       {
         rel: "icon",
         href: "/favicon.svg",
