@@ -88,6 +88,7 @@ function MenuPage() {
                 {index === 0 && !query && category === "All dishes" && (
                   <span className="dish-ribbon">Kitchen favourite</span>
                 )}
+                <span className="dish-image-name">{dish.name}</span>
               </button>
               <div className="dish-card-body">
                 <button className="dish-name" type="button" onClick={() => setSelectedDish(dish)}>

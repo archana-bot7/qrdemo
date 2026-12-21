@@ -35,7 +35,7 @@ function dish(
     price,
     description,
     portions: doublePrice ? ["single", "double"] : ["single"],
-    ...(category === "Coffee" ? {} : { image }),
+    image,
     ...(doublePrice ? { doublePrice } : {}),
   };
 }
@@ -56,11 +56,11 @@ export const dishes: Dish[] = [
   dish("buff-fried-rice", "Buff Fried Rice", "Rice & Biryani", 300, "", "/menu-images/buff-fried-rice.jpg"),
   dish("egg-fried-rice", "Egg Fried Rice", "Rice & Biryani", 240, "", "/menu-images/dish-05.png"),
   dish("veg-biryani", "Veg Biryani", "Rice & Biryani", 280, "", "/menu-images/dish-06.png"),
-  dish("espresso", "Espresso", "Coffee", 100, "", "/menu-images/dish-07.png"),
-  dish("americano", "Americano", "Coffee", 140, "", "/menu-images/americano.jpeg"),
-  dish("cappuccino", "Cappuccino", "Coffee", 180, "", "/menu-images/cappuccino.jpeg"),
-  dish("cafe-latte", "Cafe Latte", "Coffee", 180, "", "/menu-images/latte.jpeg"),
-  dish("mocha", "Mocha", "Coffee", 220, "", "/menu-images/mocha.jpeg"),
+  dish("espresso", "Espresso", "Coffee", 100, "", "/menu-images/espresso.jpg"),
+  dish("americano", "Americano", "Coffee", 140, "", "/menu-images/americano.jpg"),
+  dish("cappuccino", "Cappuccino", "Coffee", 180, "", "/menu-images/cappuccino.jpg"),
+  dish("cafe-latte", "Cafe Latte", "Coffee", 180, "", "/menu-images/cafe-latte.jpg"),
+  dish("mocha", "Mocha", "Coffee", 220, "", "/menu-images/mocha.jpg"),
 ];
 
 export type OrderStatus = "New" | "Preparing" | "Served" | "Cancelled";
