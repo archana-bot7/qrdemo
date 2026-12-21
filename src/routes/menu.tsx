@@ -81,6 +81,7 @@ function MenuPage() {
                 aria-label={`View ${dish.name}`}
               >
                 <img
+                  className={dish.id === "bhutan-fry" ? "dish-image-contained" : undefined}
                   src={dish.image ?? "https://images.unsplash.com/photo-1546833999-b9f581a1996d?auto=format&fit=crop&w=800&q=80"}
                   alt=""
                   loading={index > 7 ? "lazy" : "eager"}
@@ -202,7 +203,11 @@ function OrderDialog({ dish, onClose }: { dish: Dish; onClose: () => void }) {
         <form className="order-form" onSubmit={submitOrder}>
           <button className="dialog-close" type="button" onClick={onClose} aria-label="Close order dialog">×</button>
           <h2>{dish.name}</h2>
-          <img className="dialog-image" src={dish.image ?? "https://images.unsplash.com/photo-1546833999-b9f581a1996d?auto=format&fit=crop&w=1000&q=85"} alt={dish.name} />
+          <img
+            className={`dialog-image${dish.id === "bhutan-fry" ? " dish-image-contained" : ""}`}
+            src={dish.image ?? "https://images.unsplash.com/photo-1546833999-b9f581a1996d?auto=format&fit=crop&w=1000&q=85"}
+            alt={dish.name}
+          />
           <p className="dialog-price">Rs. {portionPrice}</p>
           {dish.portions.length > 1 && (
             <div className="portion-options" role="group" aria-label="Choose portion size">

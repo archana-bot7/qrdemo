@@ -45,7 +45,7 @@ function HomePage() {
         <img
           className="welcome-image"
           src="/featured-nepali-dish.png"
-          alt="A Nepali meal served with spiced chicken, rice and fresh sides"
+          alt="A traditional Nepali thali meal served with rice, curry and fresh sides"
         />
         <div className="welcome-copy">
           <p className="eyebrow">Welcome to our table</p>

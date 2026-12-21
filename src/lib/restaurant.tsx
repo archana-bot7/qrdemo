@@ -46,7 +46,7 @@ export const dishes: Dish[] = [
   dish("fish-tawa", "Fish Tawa", "Snacks & Tawa", 450, "", "/menu-images/dish-01.png"),
   dish("mutton-pakku", "Mutton Pakku", "Snacks & Tawa", 600, "", "/menu-images/pasted-04.png"),
   dish("buff-chilli", "Buff Chilli", "Snacks & Tawa", 500, "", "/menu-images/pasted-01.png"),
-  dish("bhutan-fry", "Bhutan Fry", "Fried Items", 300, "", "/menu-images/dish-01.png"),
+  dish("bhutan-fry", "Bhutan Fry", "Fried Items", 300, "", "/menu-images/bhutan-fry.png"),
   dish("buff-fry", "Buff Fry", "Fried Items", 350, "", "/menu-images/pasted-04.png"),
   dish("chicken-fry", "Chicken Fry", "Fried Items", 380, "", "/menu-images/dish-02.png"),
   dish("pork-fry", "Pork Fry", "Fried Items", 400, "", "/menu-images/pasted-02.png"),
