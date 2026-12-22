@@ -46,16 +46,20 @@ function RootLayout() {
       </head>
       <body>
         <AppProvider>
-          <div className="site-shell">
-            <header className="site-header">
+          <div className={`site-shell${pathname === "/menu" ? " menu-shell" : ""}`}>
+            <header className={`site-header${pathname === "/menu" ? " menu-header" : ""}`}>
               <div className="content-width header-inner">
-                <Link className="brand" to="/" aria-label="Peaceful Resturant home">
-                  <span className="brand-mark"><Leaf size={25} aria-hidden="true" /></span>
-                  <span className="brand-words">
-                    <span className="brand-name">Peaceful Resturant</span>
-                    <span className="brand-subtitle">A taste of Nepal. A feeling of home.</span>
-                  </span>
-                </Link>
+                {pathname === "/menu" ? (
+                  <h1 className="menu-header-title">MENU</h1>
+                ) : (
+                  <Link className="brand" to="/" aria-label="Peaceful Resturant home">
+                    <span className="brand-mark"><Leaf size={25} aria-hidden="true" /></span>
+                    <span className="brand-words">
+                      <span className="brand-name">Peaceful Resturant</span>
+                      <span className="brand-subtitle">A taste of Nepal. A feeling of home.</span>
+                    </span>
+                  </Link>
+                )}
                 {pathname !== "/" && (
                   <Link
                     className="switch-view"
