@@ -122,8 +122,7 @@ function MenuPage() {
       )}
 
       <p className="preview-notice">
-        Preview orders only · Changes reset when this page is reloaded.
-        <Link to="/orders"> View my orders</Link>
+        <Link to="/orders">View my orders</Link>
       </p>
 
       {selectedDish && (

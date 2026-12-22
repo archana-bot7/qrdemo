@@ -31,8 +31,6 @@ function DashboardPage() {
           <Link className="button button-outline" to="/orders">My orders</Link>
         </div>
       </div>
-      <p className="preview-notice">Preview orders only · Changes reset when this page is reloaded.</p>
-
       <section className="stats-grid" aria-label="Order statistics">
         <div className="stat-card"><span>Total orders</span><strong>{orders.length}</strong></div>
         <div className="stat-card"><span>In the kitchen</span><strong>{inKitchen}</strong></div>

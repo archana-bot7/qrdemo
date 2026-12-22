@@ -11,7 +11,7 @@ function HomePage() {
       <section className="hero">
         <div className="hero-inner content-width">
           <p className="eyebrow eyebrow-light">Rooted in tradition. Served with love.</p>
-          <h1>Peaceful Resturant</h1>
+          <h1>Resturant</h1>
           <p className="hero-tagline">A taste of home.</p>
           <p className="hero-copy">
             From the heart of the Himalayas to your table.

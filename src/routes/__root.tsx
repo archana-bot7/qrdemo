@@ -6,7 +6,7 @@ import {
   Scripts,
   useRouterState,
 } from "@tanstack/react-router";
-import { ArrowLeft, Leaf } from "lucide-react";
+import { ArrowLeft } from "lucide-react";
 import appCss from "../styles.css?url";
 import { AppProvider } from "../lib/restaurant";
 
@@ -15,7 +15,7 @@ export const Route = createRootRoute({
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Peaceful Resturant" },
+      { title: "Resturant" },
       {
         name: "description",
         content: "A taste of Nepal. A feeling of home.",
@@ -46,18 +46,14 @@ function RootLayout() {
       </head>
       <body>
         <AppProvider>
-          <div className={`site-shell${pathname === "/menu" ? " menu-shell" : ""}`}>
+          <div className={`site-shell${pathname === "/menu" ? " menu-shell" : pathname === "/dashboard" ? " dashboard-shell" : ""}`}>
             <header className={`site-header${pathname === "/menu" ? " menu-header" : ""}`}>
               <div className="content-width header-inner">
                 {pathname === "/menu" ? (
                   <h1 className="menu-header-title">MENU</h1>
                 ) : (
-                  <Link className="brand" to="/" aria-label="Peaceful Resturant home">
-                    <span className="brand-mark"><Leaf size={25} aria-hidden="true" /></span>
-                    <span className="brand-words">
-                      <span className="brand-name">Peaceful Resturant</span>
-                      <span className="brand-subtitle">A taste of Nepal. A feeling of home.</span>
-                    </span>
+                  <Link className="brand" to="/" aria-label="Resturant home">
+                    <span className="brand-name">Resturant</span>
                   </Link>
                 )}
                 {pathname !== "/" && (
@@ -74,9 +70,9 @@ function RootLayout() {
             <Outlet />
             <footer className="site-footer">
               <div className="content-width footer-inner">
-                <Link className="footer-brand" to="/">Peaceful Resturant</Link>
+                <Link className="footer-brand" to="/">Resturant</Link>
                 <p>Authentic flavours. Heartfelt hospitality.</p>
-                <p>© {new Date().getFullYear()} Peaceful Resturant</p>
+                <p>© {new Date().getFullYear()} Resturant</p>
               </div>
             </footer>
           </div>

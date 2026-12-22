@@ -22,8 +22,6 @@ function OrdersPage() {
           <Link className="button button-outline" to="/dashboard">Dashboard</Link>
         </div>
       </div>
-      <p className="preview-notice">Preview orders only · Changes reset when this page is reloaded.</p>
-
       {customerOrders.length === 0 ? (
         <section className="empty-orders">
           <span className="empty-icon"><ClipboardList size={28} aria-hidden="true" /></span>
