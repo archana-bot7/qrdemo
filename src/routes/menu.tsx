@@ -69,7 +69,7 @@ function MenuPage() {
               {query || category !== "All dishes"
                 ? `${filtered.length} ${filtered.length === 1 ? "dish" : "dishes"} found`
                 : "Our full menu"}
-              {!query && category === "All dishes" && <span> · 20 dishes</span>}
+              {!query && category === "All dishes" && <span> · {dishes.length} dishes</span>}
             </span>
           </div>
 

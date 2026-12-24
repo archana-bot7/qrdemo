@@ -45,7 +45,7 @@ function RootLayout() {
     : pathname === "/menu"
       ? "MENU"
       : pathname === "/orders"
-        ? "RESERVATIONS"
+      ? "ORDERS"
         : "WELCOME";
   const switchPath = pathname === "/dashboard" ? "/menu" : "/dashboard";
 
@@ -65,11 +65,11 @@ function RootLayout() {
                 </Link>
                 <h1 className="header-page-title">{pageTitle}</h1>
                 <div className="header-actions">
+                  <Link className="home-link" to="/">Home</Link>
                   <Link className="switch-view" to={switchPath}>
                     <ArrowLeft size={15} aria-hidden="true" />
                     Switch view
                   </Link>
-                  <Link className="reservations-link" to="/orders">reservations</Link>
                   <button
                     className="navigation-toggle"
                     type="button"
@@ -84,6 +84,7 @@ function RootLayout() {
                 </div>
                 {navigationOpen && (
                   <nav className="header-menu" aria-label="Main navigation">
+                    <Link to="/" onClick={() => setNavigationOpen(false)}>Home</Link>
                     <Link to="/menu" onClick={() => setNavigationOpen(false)}>Customer menu</Link>
                     <Link to="/dashboard" onClick={() => setNavigationOpen(false)}>Admin dashboard</Link>
                     <Link to="/orders" onClick={() => setNavigationOpen(false)}>My orders</Link>

@@ -278,8 +278,8 @@ h1, h2, h3 { font-family: var(--serif); font-weight: 500; }
 .header-page-title { position: absolute; left: 50%; transform: translateX(-50%); font-size: 22px; letter-spacing: .24em; }
 .header-actions { display: flex; align-items: center; gap: 24px; }
 .switch-view { min-height: 36px; padding: 0 14px; gap: 6px; border: 1px solid rgb(255 255 255 / 27%); border-radius: 22px; background: rgb(255 255 255 / 9%); font-size: 12px; font-weight: 600; }
-.reservations-link { color: white; font-size: 13px; font-weight: 600; text-decoration: none; }
-.reservations-link:hover { color: #f0d7ca; }
+.home-link { color: white; font-size: 13px; font-weight: 600; text-decoration: none; }
+.home-link:hover { color: #f0d7ca; }
 .navigation-toggle { width: 46px; height: 46px; display: grid; place-items: center; border: 1px solid rgb(255 255 255 / 30%); border-radius: 11px; background: rgb(255 255 255 / 10%); color: white; }
 .navigation-toggle:hover { background: rgb(255 255 255 / 18%); }
 .header-menu { position: absolute; top: calc(100% - 4px); right: 0; z-index: 10; min-width: 210px; display: grid; gap: 4px; padding: 9px; border: 1px solid var(--line); border-radius: 12px; background: #fffaf5; box-shadow: 0 12px 30px rgb(46 26 20 / 18%); }
@@ -292,7 +292,7 @@ h1, h2, h3 { font-family: var(--serif); font-weight: 500; }
 
 .hero { min-height: clamp(280px, 34vh, 410px); background-position: center 52%; }
 .hero::before { background: linear-gradient(90deg, rgb(31 18 14 / 82%) 0%, rgb(31 18 14 / 62%) 52%, rgb(31 18 14 / 30%) 100%); }
-.hero-inner.content-width { width: min(100% - 40px, 560px); margin-inline: auto; padding-block: 48px; }
+.hero-inner.content-width { width: min(100% - 40px, 1400px); margin-inline: auto; padding-block: 48px; padding-left: clamp(0px, 7vw, 100px); }
 .hero h1 { font-size: clamp(46px, 6vw, 66px); }
 .hero-tagline { margin-block: 0 14px; font-size: clamp(30px, 4vw, 43px); }
 .hero-copy { font: italic 15px/1.65 var(--serif); }
@@ -303,11 +303,11 @@ h1, h2, h3 { font-family: var(--serif); font-weight: 500; }
 .hospitality-strip { min-height: 42px; background: #fffdf9; }
 .hospitality-items { min-height: 42px; }
 .hospitality-items span { font-size: 11px; }
-.welcome-section { min-height: 380px; grid-template-columns: 270px minmax(0, 390px); justify-content: center; gap: 28px; padding-block: 50px; }
-.welcome-image { height: 205px; border-radius: 14px; box-shadow: 0 14px 28px rgb(58 39 27 / 13%); }
+.welcome-section { width: min(100% - 56px, 1420px); min-height: 500px; grid-template-columns: minmax(0, 1.35fr) minmax(340px, .9fr); justify-content: center; gap: clamp(32px, 5vw, 72px); padding-block: 64px; }
+.welcome-image { height: clamp(340px, 36vw, 500px); border-radius: 14px; box-shadow: 0 14px 28px rgb(58 39 27 / 13%); }
 .welcome-copy .eyebrow { font-size: 10px; }
 .welcome-copy h2 { margin-bottom: 10px; font-size: clamp(28px, 3vw, 38px); line-height: 1.16; }
-.welcome-copy > p:last-child { font: italic 14px/1.6 var(--serif); }
+.welcome-copy > p:not(.eyebrow) { font: italic 14px/1.6 var(--serif); }
 .welcome-action { min-height: 36px; margin-top: 16px; padding-inline: 14px; font-size: 11px; }
 
 .menu-shell, .dashboard-shell {
@@ -392,18 +392,18 @@ h1, h2, h3 { font-family: var(--serif); font-weight: 500; }
   .header-actions { gap: 8px; }
   .switch-view { min-height: 34px; padding-inline: 9px; font-size: 0; }
   .switch-view svg { width: 16px; }
-  .reservations-link { display: none; }
+  .home-link { font-size: 11px; }
   .navigation-toggle { width: 38px; height: 38px; }
   .footer-inner { min-height: 86px; }
   .footer-brand { font-size: 17px; }
   .hero { min-height: 340px; }
-  .hero-inner.content-width { width: min(100% - 36px, 520px); padding-block: 40px; }
+  .hero-inner.content-width { width: min(100% - 36px, 520px); padding-block: 40px; padding-left: 0; }
   .hero h1 { font-size: 46px; }
   .hero-copy { font-size: 13px; }
   .hero-actions .button { min-height: 38px; font-size: 11px; }
   .hospitality-items { grid-template-columns: 1fr; gap: 8px; padding-block: 13px; }
   .hospitality-items span { justify-content: flex-start; }
-  .welcome-section { min-height: 0; grid-template-columns: 1fr; gap: 22px; padding-block: 34px; }
+  .welcome-section { width: min(100% - 28px, 560px); min-height: 0; grid-template-columns: 1fr; gap: 22px; padding-block: 34px; }
   .welcome-image { width: min(100%, 380px); height: 220px; }
   .welcome-copy h2 { font-size: 34px; }
   .menu-page, .dashboard-page { width: min(100% - 28px, 560px); padding-top: 24px; padding-bottom: 38px; }
