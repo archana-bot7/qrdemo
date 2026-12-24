@@ -325,6 +325,10 @@ h1, h2, h3 { font-family: var(--serif); font-weight: 500; }
 .menu-panel-label { margin: 0 0 15px; color: #fff8f1; font: 600 48px/.95 var(--serif); letter-spacing: .03em; }
 .menu-intro-card h1 { max-width: 280px; margin: 0; color: #f6ddc9; font: 600 clamp(25px, 2.4vw, 34px)/1.13 var(--serif); }
 .menu-intro-card .page-intro { margin-top: 16px; color: rgb(255 248 241 / 88%); font: italic 14px/1.65 var(--serif); }
+.menu-category-list { display: grid; gap: 5px; margin-top: 13px; }
+.menu-category-list .category-button { min-height: 32px; justify-content: flex-start; padding: 0 10px; border: 1px solid transparent; border-radius: 7px; background: transparent; color: rgb(255 248 241 / 88%); text-align: left; }
+.menu-category-list .category-button:hover { border-color: rgb(255 255 255 / 24%); background: rgb(255 255 255 / 9%); }
+.menu-category-list .category-button.is-active { border-color: rgb(255 255 255 / 28%); background: rgb(255 255 255 / 15%); color: white; }
 .menu-intro-card .search-field { width: 100%; margin-top: 20px; border-color: rgb(255 255 255 / 35%); background: rgb(255 255 255 / 10%); color: #fff8f1; }
 .menu-intro-card .search-field:focus-within { border-color: #fff8f1; box-shadow: 0 0 0 3px rgb(255 255 255 / 12%); }
 .menu-intro-card .search-field input { color: white; }
@@ -332,11 +336,6 @@ h1, h2, h3 { font-family: var(--serif); font-weight: 500; }
 .menu-intro-footer { position: relative; z-index: 1; display: flex; justify-content: space-between; gap: 12px; margin-top: auto; padding-top: 24px; color: rgb(255 248 241 / 90%); font-size: 11px; }
 .menu-intro-footer a { color: inherit; text-underline-offset: 3px; }
 .menu-products { min-width: 0; }
-.menu-products .category-list { gap: 8px; margin-top: 0; padding-bottom: 16px; border-color: rgb(119 80 61 / 18%); }
-.menu-products .category-list > :first-child { order: 2; }
-.menu-products .category-list > :nth-child(2) { order: 1; }
-.menu-products .category-button { min-height: 36px; padding-inline: 14px; border: 0; border-radius: 20px; background: #f0e4d7; color: #65584e; }
-.menu-products .category-button.is-active { background: #9e332c; color: white; box-shadow: 0 3px 8px rgb(82 38 30 / 16%); }
 .menu-meta { margin: 14px 2px 12px; font-size: 12px; }
 .menu-products .dish-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
 .menu-products .dish-card { overflow: hidden; border: 0; border-radius: 19px; background: #fff; box-shadow: 0 9px 24px rgb(61 42 25 / 10%); }
@@ -410,8 +409,7 @@ h1, h2, h3 { font-family: var(--serif); font-weight: 500; }
   .menu-page, .dashboard-page { width: min(100% - 28px, 560px); padding-top: 24px; padding-bottom: 38px; }
   .menu-intro-card { padding: 23px; border-radius: 19px; }
   .menu-panel-label { font-size: 42px; }
-  .menu-products .category-list { flex-wrap: nowrap; overflow-x: auto; margin-right: -8px; padding: 0 8px 13px 0; }
-  .menu-products .category-button { flex: 0 0 auto; }
+  .menu-category-list { gap: 3px; }
   .menu-products .dish-grid { grid-template-columns: 1fr; gap: 14px; }
   .menu-products .dish-image-button { aspect-ratio: 1.7 / 1; }
   .dashboard-page .dashboard-title-row { align-items: flex-start; }

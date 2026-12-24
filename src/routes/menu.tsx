@@ -32,6 +32,21 @@ function MenuPage() {
           <p className="menu-panel-label">MENU</p>
           <h1>Something for every craving.</h1>
           <p className="page-intro">Old favourites. Fresh flavours. Find your next favourite dish.</p>
+          <div className="menu-category-list" role="group" aria-label="Filter menu by category">
+            {categories.map((item, index) => (
+              <button
+                className={`category-button${category === item ? " is-active" : ""}`}
+                key={item}
+                onClick={() => setCategory(item)}
+                type="button"
+              >
+                {index === 0 && <Utensils size={15} aria-hidden="true" />}
+                {index === 1 && <span className="category-flame" aria-hidden="true">♨</span>}
+                {index === 4 && <Coffee size={15} aria-hidden="true" />}
+                {item}
+              </button>
+            ))}
+          </div>
           <label className="search-field">
             <Search size={17} aria-hidden="true" />
             <span className="sr-only">Search dishes</span>
@@ -49,22 +64,6 @@ function MenuPage() {
         </aside>
 
         <section className="menu-products" aria-label="Menu dishes">
-          <div className="category-list" role="group" aria-label="Filter menu by category">
-            {categories.map((item, index) => (
-              <button
-                className={`category-button${category === item ? " is-active" : ""}`}
-                key={item}
-                onClick={() => setCategory(item)}
-                type="button"
-              >
-                {index === 0 && <Utensils size={15} aria-hidden="true" />}
-                {index === 1 && <span className="category-flame" aria-hidden="true">♨</span>}
-                {index === 4 && <Coffee size={15} aria-hidden="true" />}
-                {item}
-              </button>
-            ))}
-          </div>
-
           <div className="menu-meta">
             <span>
               {query || category !== "All dishes"
