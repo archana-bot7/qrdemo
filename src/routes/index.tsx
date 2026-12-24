@@ -11,7 +11,7 @@ function HomePage() {
       <section className="hero">
         <div className="hero-inner content-width">
           <p className="eyebrow eyebrow-light">Rooted in tradition. Served with love.</p>
-          <h1>Resturant</h1>
+          <h1>uchi</h1>
           <p className="hero-tagline">A taste of home.</p>
           <p className="hero-copy">
             From the heart of the Himalayas to your table.
@@ -54,6 +54,9 @@ function HomePage() {
             The warmth of a shared table. The aroma of familiar spices. Every
             plate carries a little of the place we call home.
           </p>
+          <Link className="button button-primary welcome-action" to="/menu">
+            Explore menu <ArrowRight size={15} aria-hidden="true" />
+          </Link>
         </div>
       </section>
     </main>

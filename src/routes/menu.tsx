@@ -26,108 +26,109 @@ function MenuPage() {
 
   return (
     <main className="content-width page-content menu-page">
-      <div className="menu-heading-row">
-        <div>
+      <div className="menu-layout">
+        <aside className="menu-intro-card">
           <p className="eyebrow">From our kitchen</p>
+          <p className="menu-panel-label">MENU</p>
           <h1>Something for every craving.</h1>
           <p className="page-intro">Old favourites. Fresh flavours. Find your next favourite dish.</p>
-        </div>
-        <label className="search-field">
-          <Search size={17} aria-hidden="true" />
-          <span className="sr-only">Search dishes</span>
-          <input
-            type="search"
-            placeholder="Search for a dish..."
-            value={query}
-            onChange={(event) => setQuery(event.target.value)}
-          />
-        </label>
-      </div>
+          <label className="search-field">
+            <Search size={17} aria-hidden="true" />
+            <span className="sr-only">Search dishes</span>
+            <input
+              type="search"
+              placeholder="Search for a dish..."
+              value={query}
+              onChange={(event) => setQuery(event.target.value)}
+            />
+          </label>
+          <div className="menu-intro-footer">
+            <span>Prices in NPR</span>
+            <Link to="/orders">View my orders</Link>
+          </div>
+        </aside>
 
-      <div className="category-list" role="group" aria-label="Filter menu by category">
-        {categories.map((item, index) => (
-          <button
-            className={`category-button${category === item ? " is-active" : ""}`}
-            key={item}
-            onClick={() => setCategory(item)}
-            type="button"
-          >
-            {index === 0 && <Utensils size={15} aria-hidden="true" />}
-            {index === 1 && <span className="category-flame" aria-hidden="true">♨</span>}
-            {index === 4 && <Coffee size={15} aria-hidden="true" />}
-            {item}
-          </button>
-        ))}
-      </div>
-
-      <div className="menu-meta">
-        <span>
-          {query || category !== "All dishes"
-            ? `${filtered.length} ${filtered.length === 1 ? "dish" : "dishes"} found`
-            : "Our full menu"}
-          {!query && category === "All dishes" && <span> · 20 dishes</span>}
-        </span>
-        <span>Prices in NPR</span>
-      </div>
-
-      {visibleDishes.length ? (
-        <div className="dish-grid">
-          {visibleDishes.map((dish, index) => (
-            <article className="dish-card" key={dish.id}>
+        <section className="menu-products" aria-label="Menu dishes">
+          <div className="category-list" role="group" aria-label="Filter menu by category">
+            {categories.map((item, index) => (
               <button
-                className="dish-image-button"
+                className={`category-button${category === item ? " is-active" : ""}`}
+                key={item}
+                onClick={() => setCategory(item)}
                 type="button"
-                onClick={() => setSelectedDish(dish)}
-                aria-label={`View ${dish.name}`}
               >
-                <img
-                  className={dish.id === "bhutan-fry" ? "dish-image-contained" : undefined}
-                  src={dish.image ?? "https://images.unsplash.com/photo-1546833999-b9f581a1996d?auto=format&fit=crop&w=800&q=80"}
-                  alt=""
-                  loading={index > 7 ? "lazy" : "eager"}
-                />
-                {index === 0 && !query && category === "All dishes" && (
-                  <span className="dish-ribbon">Kitchen favourite</span>
-                )}
-                <span className="dish-image-name">{dish.name}</span>
+                {index === 0 && <Utensils size={15} aria-hidden="true" />}
+                {index === 1 && <span className="category-flame" aria-hidden="true">♨</span>}
+                {index === 4 && <Coffee size={15} aria-hidden="true" />}
+                {item}
               </button>
-              <div className="dish-card-body">
-                <button className="dish-name" type="button" onClick={() => setSelectedDish(dish)}>
-                  {dish.name}
-                </button>
-                <div className="dish-card-bottom">
-                  <span className="dish-price">Rs. {dish.price}<small>{dish.portions.length > 1 ? " / single" : ""}</small></span>
+            ))}
+          </div>
+
+          <div className="menu-meta">
+            <span>
+              {query || category !== "All dishes"
+                ? `${filtered.length} ${filtered.length === 1 ? "dish" : "dishes"} found`
+                : "Our full menu"}
+              {!query && category === "All dishes" && <span> · 20 dishes</span>}
+            </span>
+          </div>
+
+          {visibleDishes.length ? (
+            <div className="dish-grid">
+              {visibleDishes.map((dish, index) => (
+                <article className="dish-card" key={dish.id}>
                   <button
-                    className="icon-button add-button"
+                    className="dish-image-button"
                     type="button"
                     onClick={() => setSelectedDish(dish)}
-                    aria-label={`Add ${dish.name} to an order`}
+                    aria-label={`View ${dish.name}`}
                   >
-                    <Plus size={19} aria-hidden="true" />
+                    <img
+                      className={dish.id === "bhutan-fry" ? "dish-image-contained" : undefined}
+                      src={dish.image ?? "https://images.unsplash.com/photo-1546833999-b9f581a1996d?auto=format&fit=crop&w=800&q=80"}
+                      alt=""
+                      loading={index > 7 ? "lazy" : "eager"}
+                    />
+                    {index === 0 && !query && category === "All dishes" && (
+                      <span className="dish-ribbon">Kitchen favourite</span>
+                    )}
                   </button>
-                </div>
-              </div>
-            </article>
-          ))}
-        </div>
-      ) : (
-        <div className="empty-search">
-          <Search size={25} aria-hidden="true" />
-          <h2>No dishes found</h2>
-          <p>Try a different search or choose another category.</p>
-          <button className="button button-outline" onClick={() => { setQuery(""); setCategory("All dishes"); }} type="button">
-            Clear filters
-          </button>
-        </div>
-      )}
+                  <div className="dish-card-body">
+                    <button className="dish-name" type="button" onClick={() => setSelectedDish(dish)}>
+                      {dish.name}
+                    </button>
+                    <div className="dish-card-bottom">
+                      <span className="dish-price">Rs. {dish.price}<small>{dish.portions.length > 1 ? " / single" : ""}</small></span>
+                      <button
+                        className="icon-button add-button"
+                        type="button"
+                        onClick={() => setSelectedDish(dish)}
+                        aria-label={`Add ${dish.name} to an order`}
+                      >
+                        <Plus size={19} aria-hidden="true" />
+                      </button>
+                    </div>
+                  </div>
+                </article>
+              ))}
+            </div>
+          ) : (
+            <div className="empty-search">
+              <Search size={25} aria-hidden="true" />
+              <h2>No dishes found</h2>
+              <p>Try a different search or choose another category.</p>
+              <button className="button button-outline" onClick={() => { setQuery(""); setCategory("All dishes"); }} type="button">
+                Clear filters
+              </button>
+            </div>
+          )}
+        </section>
 
-      <p className="preview-notice">
-        <Link to="/orders">View my orders</Link>
-      </p>
-
-      {selectedDish && (
-        <OrderDialog dish={selectedDish} onClose={() => setSelectedDish(null)} />
-      )}
+        {selectedDish && (
+          <OrderDialog dish={selectedDish} onClose={() => setSelectedDish(null)} />
+        )}
+      </div>
     </main>
   );
 }

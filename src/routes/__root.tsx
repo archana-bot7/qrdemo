@@ -6,7 +6,8 @@ import {
   Scripts,
   useRouterState,
 } from "@tanstack/react-router";
-import { ArrowLeft } from "lucide-react";
+import { ArrowLeft, Leaf, Menu as MenuIcon, X } from "lucide-react";
+import { useState } from "react";
 import appCss from "../styles.css?url";
 import { AppProvider } from "../lib/restaurant";
 
@@ -15,7 +16,7 @@ export const Route = createRootRoute({
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Resturant" },
+      { title: "uchi Restaurant" },
       {
         name: "description",
         content: "A taste of Nepal. A feeling of home.",
@@ -38,6 +39,15 @@ export const Route = createRootRoute({
 
 function RootLayout() {
   const pathname = useRouterState({ select: (state) => state.location.pathname });
+  const [navigationOpen, setNavigationOpen] = useState(false);
+  const pageTitle = pathname === "/dashboard"
+    ? "ADMIN"
+    : pathname === "/menu"
+      ? "MENU"
+      : pathname === "/orders"
+        ? "RESERVATIONS"
+        : "WELCOME";
+  const switchPath = pathname === "/dashboard" ? "/menu" : "/dashboard";
 
   return (
     <html lang="en">
@@ -47,32 +57,46 @@ function RootLayout() {
       <body>
         <AppProvider>
           <div className={`site-shell${pathname === "/menu" ? " menu-shell" : pathname === "/dashboard" ? " dashboard-shell" : ""}`}>
-            <header className={`site-header${pathname === "/menu" ? " menu-header" : ""}`}>
+            <header className="site-header">
               <div className="content-width header-inner">
-                {pathname === "/menu" ? (
-                  <h1 className="menu-header-title">MENU</h1>
-                ) : (
-                  <Link className="brand" to="/" aria-label="Resturant home">
-                    <span className="brand-name">Resturant</span>
-                  </Link>
-                )}
-                {pathname !== "/" && (
-                  <Link
-                    className="switch-view"
-                    to={pathname === "/dashboard" ? "/menu" : "/dashboard"}
-                  >
+                <Link className="brand" to="/" aria-label="uchi home">
+                  <span className="brand-mark"><Leaf size={19} aria-hidden="true" /></span>
+                  <span className="brand-name">uchi</span>
+                </Link>
+                <h1 className="header-page-title">{pageTitle}</h1>
+                <div className="header-actions">
+                  <Link className="switch-view" to={switchPath}>
                     <ArrowLeft size={15} aria-hidden="true" />
                     Switch view
                   </Link>
+                  <Link className="reservations-link" to="/orders">reservations</Link>
+                  <button
+                    className="navigation-toggle"
+                    type="button"
+                    aria-label={navigationOpen ? "Close navigation" : "Open navigation"}
+                    aria-expanded={navigationOpen}
+                    onClick={() => setNavigationOpen((open) => !open)}
+                  >
+                    {navigationOpen
+                      ? <X size={20} aria-hidden="true" />
+                      : <MenuIcon size={20} aria-hidden="true" />}
+                  </button>
+                </div>
+                {navigationOpen && (
+                  <nav className="header-menu" aria-label="Main navigation">
+                    <Link to="/menu" onClick={() => setNavigationOpen(false)}>Customer menu</Link>
+                    <Link to="/dashboard" onClick={() => setNavigationOpen(false)}>Admin dashboard</Link>
+                    <Link to="/orders" onClick={() => setNavigationOpen(false)}>My orders</Link>
+                  </nav>
                 )}
               </div>
             </header>
             <Outlet />
             <footer className="site-footer">
               <div className="content-width footer-inner">
-                <Link className="footer-brand" to="/">Resturant</Link>
+                <Link className="footer-brand" to="/">uchi</Link>
                 <p>Authentic flavours. Heartfelt hospitality.</p>
-                <p>© {new Date().getFullYear()} Resturant</p>
+                <p>© {new Date().getFullYear()} uchi Restaurant</p>
               </div>
             </footer>
           </div>
