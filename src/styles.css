@@ -836,10 +836,265 @@ h1, h2, h3 { font-family: var(--serif); font-weight: 500; }
   .coffee-pour-copy p { margin-inline: auto; }
 }
 
+/* ==========================================================================
+   Landing Page: Parallax, Nepali Traditional Motifs & Signature Preview
+   ========================================================================== */
+
+.home-main {
+  --scroll-y: 0;
+}
+.hero {
+  min-height: clamp(360px, 42vw, 460px);
+  background: linear-gradient(125deg, #27130e 0%, #4b2018 48%, #7d3b27 80%, #b57343 100%);
+}
+.hero-bg {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  right: clamp(0px, 3vw, 48px);
+  left: auto;
+  width: min(62vw, 720px);
+  background: url("/nepal-hero-bg.png") right bottom / contain no-repeat;
+  -webkit-mask-image: linear-gradient(90deg, transparent 0%, rgb(0 0 0 / 60%) 18%, black 38%, black 100%);
+  mask-image: linear-gradient(90deg, transparent 0%, rgb(0 0 0 / 60%) 18%, black 38%, black 100%);
+  transform: translate3d(0, calc(var(--scroll-y, 0) * 0.1px), 0);
+  will-change: transform;
+  pointer-events: none;
+}
+.hero::before {
+  z-index: 1;
+  background: linear-gradient(90deg, rgb(32 15 11 / 90%) 0%, rgb(32 15 11 / 62%) 42%, rgb(32 15 11 / 0%) 72%);
+}
+.hero-inner {
+  z-index: 2;
+}
+.nepali-mandala {
+  position: absolute;
+  right: -60px;
+  top: 50%;
+  width: clamp(260px, 34vw, 440px);
+  height: clamp(260px, 34vw, 440px);
+  color: rgb(246 221 201 / 12%);
+  transform: translateY(-50%);
+  animation: mandalaSpin 70s linear infinite;
+  z-index: 1;
+  pointer-events: none;
+}
+.namaste-badge {
+  display: inline-block;
+  margin-right: 8px;
+  padding: 3px 9px;
+  border: 1px solid rgb(221 176 93 / 55%);
+  border-radius: 999px;
+  background: rgb(221 176 93 / 14%);
+  color: #f3cf88;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+/* Traditional Nepali Dhaka weave border */
+.dhaka-border {
+  height: 5px;
+  background: repeating-linear-gradient(
+    90deg,
+    #9e332c 0 18px,
+    #d3a14e 18px 26px,
+    #245c4a 26px 38px,
+    #fbf3ec 38px 44px
+  );
+}
+
+.hospitality-items span {
+  transition: transform .22s ease, color .22s ease;
+}
+.hospitality-items span:hover {
+  transform: translateY(-2px);
+  color: var(--ink);
+}
+
+.welcome-image-frame {
+  position: relative;
+  border-radius: 16px;
+  transform: translate3d(0, calc(var(--scroll-y, 0) * -0.04px), 0);
+  will-change: transform;
+}
+.diyo-glow {
+  position: absolute;
+  inset: -14px;
+  border-radius: 24px;
+  background: radial-gradient(circle at center, rgb(211 161 78 / 26%), transparent 70%);
+  animation: diyoBreathe 4.5s ease-in-out infinite;
+  z-index: 0;
+  pointer-events: none;
+}
+.welcome-image-frame .welcome-image {
+  position: relative;
+  z-index: 1;
+}
+.welcome-hallmark-tag {
+  position: absolute;
+  left: 16px;
+  bottom: 16px;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: rgb(255 253 249 / 94%);
+  color: var(--red);
+  font-size: 11px;
+  font-weight: 700;
+  box-shadow: 0 4px 14px rgb(46 20 15 / 16%);
+}
+.welcome-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 18px;
+}
+.welcome-actions .welcome-action {
+  margin-top: 0;
+}
+
+/* Signature Dishes Preview */
+.signature-section {
+  width: min(100% - 56px, 1420px);
+  padding-bottom: 64px;
+}
+.signature-header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 22px;
+  padding-top: 28px;
+  border-top: 1px solid var(--line);
+}
+.signature-header h2 {
+  margin: 0;
+  font-size: clamp(26px, 2.8vw, 36px);
+  line-height: 1.15;
+}
+.signature-all-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--red);
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+}
+.signature-all-link:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.signature-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+}
+.signature-card {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid rgb(229 219 206 / 90%);
+  border-radius: 18px;
+  background: #fffdf9;
+  text-decoration: none;
+  box-shadow: 0 8px 22px rgb(61 42 25 / 7%);
+  transition: transform .22s ease, box-shadow .22s ease, border-color .22s ease;
+}
+.signature-card:hover {
+  transform: translateY(-4px);
+  border-color: #d9c5b2;
+  box-shadow: 0 14px 30px rgb(61 42 25 / 13%);
+}
+.signature-image-box {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  background: #2c211b;
+  border-bottom: 1px solid #f0e6dc;
+}
+.signature-image-box .dish-image-backdrop {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  filter: blur(16px) brightness(0.85) saturate(1.15);
+  transform: scale(1.18);
+  pointer-events: none;
+}
+.signature-image-box .dish-image-main {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center;
+  transition: transform .28s ease;
+}
+.signature-card:hover .dish-image-main {
+  transform: scale(1.04);
+}
+.signature-card-body {
+  display: grid;
+  gap: 5px;
+  padding: 14px 18px 16px;
+}
+.signature-card-body h3 {
+  margin: 0;
+  color: var(--ink);
+  font: 600 20px/1.25 var(--serif);
+}
+.signature-price {
+  color: var(--red);
+  font: italic 600 16px var(--serif);
+}
+
+@keyframes mandalaSpin {
+  from { transform: translateY(-50%) rotate(0deg); }
+  to { transform: translateY(-50%) rotate(360deg); }
+}
+@keyframes diyoBreathe {
+  0%, 100% { opacity: .65; transform: scale(.98); }
+  50% { opacity: 1; transform: scale(1.02); }
+}
+
+@media (max-width: 900px) {
+  .signature-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 640px) {
+  .hero { min-height: 360px; }
+  .hero-bg {
+    right: 0;
+    width: 100%;
+    opacity: .42;
+    background-position: center bottom;
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+  .hero::before {
+    background: linear-gradient(180deg, rgb(32 15 11 / 82%) 0%, rgb(32 15 11 / 62%) 100%);
+  }
+  .signature-section { width: min(100% - 28px, 560px); padding-bottom: 44px; }
+  .signature-header { flex-direction: column; align-items: flex-start; }
+  .signature-grid { grid-template-columns: 1fr; gap: 14px; }
+  .nepali-mandala { right: -90px; opacity: .55; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   [data-reveal] { opacity: 1 !important; transform: none !important; }
   .hero-stagger-1, .hero-stagger-2, .hero-stagger-3, .hero-stagger-4, .hero-stagger-5,
   .header-menu, .book-spread.is-flip-next, .book-spread.is-flip-prev,
-  .coffee-stream-line, .coffee-steam { animation: none !important; }
+  .coffee-stream-line, .coffee-steam, .nepali-mandala, .diyo-glow { animation: none !important; }
+  .hero-bg, .welcome-image-frame { transform: none !important; }
   .hallmark-btn::after { display: none; }
 }
