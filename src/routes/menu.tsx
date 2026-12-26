@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, type FormEvent } from "react";
-import { Coffee, Minus, Plus, Search, ShoppingBag, Utensils } from "lucide-react";
+import { ChefHat, Coffee, Flame, Minus, Plus, Search, ShoppingBag, Utensils, UtensilsCrossed } from "lucide-react";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import {
   categories,
@@ -41,7 +41,9 @@ function MenuPage() {
                 type="button"
               >
                 {index === 0 && <Utensils size={15} aria-hidden="true" />}
-                {index === 1 && <span className="category-flame" aria-hidden="true">♨</span>}
+                {index === 1 && <Flame size={15} aria-hidden="true" />}
+                {index === 2 && <UtensilsCrossed size={15} aria-hidden="true" />}
+                {index === 3 && <ChefHat size={15} aria-hidden="true" />}
                 {index === 4 && <Coffee size={15} aria-hidden="true" />}
                 {item}
               </button>
@@ -71,32 +73,61 @@ function MenuPage() {
                 : "Our full menu"}
               {!query && category === "All dishes" && <span> · {dishes.length} dishes</span>}
             </span>
+            {(query || category !== "All dishes") && (
+              <button
+                className="menu-clear-link"
+                type="button"
+                onClick={() => {
+                  setQuery("");
+                  setCategory("All dishes");
+                }}
+              >
+                Show all
+              </button>
+            )}
           </div>
 
           {visibleDishes.length ? (
             <div className="dish-grid">
-              {visibleDishes.map((dish, index) => (
-                <article className="dish-card" key={dish.id}>
-                  <button
-                    className="dish-image-button"
-                    type="button"
-                    onClick={() => setSelectedDish(dish)}
-                    aria-label={`View ${dish.name}`}
-                  >
-                    <img
-                      className={dish.id === "bhutan-fry" ? "dish-image-contained" : undefined}
-                      src={dish.image ?? "https://images.unsplash.com/photo-1546833999-b9f581a1996d?auto=format&fit=crop&w=800&q=80"}
-                      alt=""
-                      loading={index > 7 ? "lazy" : "eager"}
-                    />
-                    {index === 0 && !query && category === "All dishes" && (
-                      <span className="dish-ribbon">Kitchen favourite</span>
-                    )}
-                  </button>
-                  <div className="dish-card-body">
-                    <button className="dish-name" type="button" onClick={() => setSelectedDish(dish)}>
-                      {dish.name}
+              {visibleDishes.map((dish, index) => {
+                const dishImage =
+                  dish.image ??
+                  "https://images.unsplash.com/photo-1546833999-b9f581a1996d?auto=format&fit=crop&w=800&q=80";
+
+                return (
+                  <article className="dish-card" key={dish.id}>
+                    <button
+                      className="dish-image-button"
+                      type="button"
+                      onClick={() => setSelectedDish(dish)}
+                      aria-label={`View ${dish.name}`}
+                    >
+                      <img
+                        className="dish-image-backdrop"
+                        src={dishImage}
+                        alt=""
+                        aria-hidden="true"
+                        loading={index > 5 ? "lazy" : "eager"}
+                        decoding="async"
+                      />
+                      <img
+                        className="dish-image-main"
+                        src={dishImage}
+                        alt=""
+                        loading={index > 5 ? "lazy" : "eager"}
+                        decoding="async"
+                      />
+                      {index === 0 && !query && category === "All dishes" && (
+                        <span className="dish-ribbon">Kitchen favourite</span>
+                      )}
                     </button>
+                  <div className="dish-card-body">
+                    <div className="dish-card-header">
+                      <span className="dish-category-tag">{dish.category}</span>
+                      <button className="dish-name" type="button" onClick={() => setSelectedDish(dish)}>
+                        {dish.name}
+                      </button>
+                    </div>
                     <div className="dish-card-bottom">
                       <span className="dish-price">Rs. {dish.price}<small>{dish.portions.length > 1 ? " / single" : ""}</small></span>
                       <button
@@ -105,12 +136,13 @@ function MenuPage() {
                         onClick={() => setSelectedDish(dish)}
                         aria-label={`Add ${dish.name} to an order`}
                       >
-                        <Plus size={19} aria-hidden="true" />
+                        <Plus size={18} aria-hidden="true" />
                       </button>
                     </div>
                   </div>
                 </article>
-              ))}
+                );
+              })}
             </div>
           ) : (
             <div className="empty-search">
@@ -202,11 +234,21 @@ function OrderDialog({ dish, onClose }: { dish: Dish; onClose: () => void }) {
         <form className="order-form" onSubmit={submitOrder}>
           <button className="dialog-close" type="button" onClick={onClose} aria-label="Close order dialog">×</button>
           <h2>{dish.name}</h2>
-          <img
-            className={`dialog-image${dish.id === "bhutan-fry" ? " dish-image-contained" : ""}`}
-            src={dish.image ?? "https://images.unsplash.com/photo-1546833999-b9f581a1996d?auto=format&fit=crop&w=1000&q=85"}
-            alt={dish.name}
-          />
+          <div className="dialog-image-frame">
+            <img
+              className="dialog-image-backdrop"
+              src={dish.image ?? "https://images.unsplash.com/photo-1546833999-b9f581a1996d?auto=format&fit=crop&w=1000&q=85"}
+              alt=""
+              aria-hidden="true"
+              decoding="async"
+            />
+            <img
+              className="dialog-image"
+              src={dish.image ?? "https://images.unsplash.com/photo-1546833999-b9f581a1996d?auto=format&fit=crop&w=1000&q=85"}
+              alt={dish.name}
+              decoding="async"
+            />
+          </div>
           <p className="dialog-price">Rs. {portionPrice}</p>
           {dish.portions.length > 1 && (
             <div className="portion-options" role="group" aria-label="Choose portion size">
