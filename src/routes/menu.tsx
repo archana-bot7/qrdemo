@@ -249,6 +249,19 @@ function OrderDialog({ dish, onClose }: { dish: Dish; onClose: () => void }) {
               decoding="async"
             />
           </div>
+          {dish.ingredients.length > 0 && (
+            <div className="dialog-ingredients" aria-label="Dish ingredients">
+              {dish.ingredients.map((item) => (
+                <span className="dialog-ingredient-pill" key={item}>{item}</span>
+              ))}
+            </div>
+          )}
+          <div className="dialog-nutrition-strip" aria-label="Nutrition per serving">
+            <span><strong>{dish.nutrition.calories}</strong> kcal</span>
+            <span><strong>{dish.nutrition.protein}</strong> protein</span>
+            <span><strong>{dish.nutrition.carbs}</strong> carbs</span>
+            <span><strong>{dish.nutrition.fat}</strong> fat</span>
+          </div>
           <p className="dialog-price">Rs. {portionPrice}</p>
           {dish.portions.length > 1 && (
             <div className="portion-options" role="group" aria-label="Choose portion size">

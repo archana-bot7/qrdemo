@@ -1,5 +1,5 @@
-import { useCallback, useEffect, useRef, useState } from "react";
-import { BookOpen, ChevronLeft, ChevronRight, LayoutGrid, Plus } from "lucide-react";
+import { useCallback, useEffect, useRef, useState, type CSSProperties } from "react";
+import { BookOpen, ChevronLeft, ChevronRight, LayoutGrid, Leaf, Plus, Sparkles } from "lucide-react";
 import type { Dish } from "../lib/restaurant";
 
 const FALLBACK_IMAGE =
@@ -13,14 +13,14 @@ interface MenuBookFlipProps {
 
 export function MenuBookFlip({ dishes, onSelectDish, onSwitchToGrid }: MenuBookFlipProps) {
   const [isSinglePage, setIsSinglePage] = useState(false);
-  const [spreadIndex, setSpreadIndex] = useState(0);
+  const [pageIndex, setPageIndex] = useState(0);
   const [flipDirection, setFlipDirection] = useState<"next" | "prev" | null>(null);
   const touchStartX = useRef<number | null>(null);
   const flipTimerRef = useRef<number | null>(null);
 
-  const perSpread = isSinglePage ? 1 : 2;
-  const totalSpreads = Math.max(1, Math.ceil(dishes.length / perSpread));
-  const safeSpreadIndex = Math.min(spreadIndex, totalSpreads - 1);
+  const totalPages = Math.max(1, dishes.length);
+  const safeIndex = Math.min(pageIndex, totalPages - 1);
+  const currentDish = dishes[safeIndex];
 
   useEffect(() => {
     const mq = window.matchMedia("(max-width: 860px)");
@@ -31,8 +31,8 @@ export function MenuBookFlip({ dishes, onSelectDish, onSwitchToGrid }: MenuBookF
   }, []);
 
   useEffect(() => {
-    setSpreadIndex((prev) => Math.min(prev, Math.max(0, Math.ceil(dishes.length / perSpread) - 1)));
-  }, [dishes.length, perSpread]);
+    setPageIndex((prev) => Math.min(prev, Math.max(0, dishes.length - 1)));
+  }, [dishes.length]);
 
   useEffect(() => {
     return () => {
@@ -42,30 +42,28 @@ export function MenuBookFlip({ dishes, onSelectDish, onSwitchToGrid }: MenuBookF
 
   const triggerFlip = useCallback(
     (nextIndex: number, direction: "next" | "prev") => {
-      if (nextIndex < 0 || nextIndex >= totalSpreads || nextIndex === safeSpreadIndex) return;
+      if (nextIndex < 0 || nextIndex >= totalPages || nextIndex === safeIndex) return;
       if (flipTimerRef.current !== null) window.clearTimeout(flipTimerRef.current);
       setFlipDirection(direction);
-      setSpreadIndex(nextIndex);
+      setPageIndex(nextIndex);
       flipTimerRef.current = window.setTimeout(() => {
         setFlipDirection(null);
-      }, 420);
+      }, 460);
     },
-    [safeSpreadIndex, totalSpreads],
+    [safeIndex, totalPages],
   );
 
   const goPrev = useCallback(() => {
-    triggerFlip(safeSpreadIndex - 1, "prev");
-  }, [safeSpreadIndex, triggerFlip]);
+    triggerFlip(safeIndex - 1, "prev");
+  }, [safeIndex, triggerFlip]);
 
   const goNext = useCallback(() => {
-    triggerFlip(safeSpreadIndex + 1, "next");
-  }, [safeSpreadIndex, triggerFlip]);
+    triggerFlip(safeIndex + 1, "next");
+  }, [safeIndex, triggerFlip]);
 
-  const start = safeSpreadIndex * perSpread;
-  const currentDishes = dishes.slice(start, start + perSpread);
-  const pageLabel = isSinglePage
-    ? `Page ${start + 1} of ${dishes.length}`
-    : `Pages ${start + 1}${currentDishes.length > 1 ? `–${start + currentDishes.length}` : ""} of ${dishes.length}`;
+  if (!currentDish) return null;
+
+  const dishImage = currentDish.image ?? FALLBACK_IMAGE;
 
   return (
     <div
@@ -98,7 +96,9 @@ export function MenuBookFlip({ dishes, onSelectDish, onSwitchToGrid }: MenuBookF
         <div className="book-toolbar-title">
           <BookOpen size={16} aria-hidden="true" />
           <span>Menu Book</span>
-          <span className="book-page-badge">{pageLabel}</span>
+          <span className="book-page-badge">
+            Dish {safeIndex + 1} of {totalPages}
+          </span>
         </div>
         <button className="book-view-toggle" type="button" onClick={onSwitchToGrid}>
           <LayoutGrid size={14} aria-hidden="true" />
@@ -108,7 +108,7 @@ export function MenuBookFlip({ dishes, onSelectDish, onSwitchToGrid }: MenuBookF
 
       <div className="book-stage">
         <div
-          key={`${safeSpreadIndex}-${perSpread}`}
+          key={currentDish.id}
           className={`book-spread${isSinglePage ? " is-single" : ""}${
             flipDirection === "next"
               ? " is-flip-next"
@@ -117,77 +117,107 @@ export function MenuBookFlip({ dishes, onSelectDish, onSwitchToGrid }: MenuBookF
                 : ""
           }`}
         >
-          {currentDishes.map((dish, offset) => {
-            const dishImage = dish.image ?? FALLBACK_IMAGE;
-            const pageNumber = start + offset + 1;
+          {/* Left Page: Ingredients & Kitchen Craft */}
+          <section className="book-page book-page-left book-ingredients-page" aria-label={`${currentDish.name} ingredients`}>
+            <div className="book-page-meta">
+              <span>{currentDish.category}</span>
+              <span>Ingredients</span>
+            </div>
 
-            return (
-              <article
-                className={`book-page ${offset === 0 ? "book-page-left" : "book-page-right"}`}
-                key={dish.id}
-              >
-                <div className="book-page-meta">
-                  <span>{dish.category}</span>
-                  <span>No. {String(pageNumber).padStart(2, "0")}</span>
-                </div>
+            <div className="book-ingredients-content">
+              <p className="book-ingredients-eyebrow">
+                <Sparkles size={13} aria-hidden="true" />
+                Kitchen Craft
+              </p>
+              <h2 className="book-dish-heading">{currentDish.name}</h2>
+              {currentDish.description && (
+                <p className="book-dish-summary">{currentDish.description}</p>
+              )}
 
-                <button
-                  className="dish-image-button book-image-button"
-                  type="button"
-                  onClick={() => onSelectDish(dish)}
-                  aria-label={`View ${dish.name}`}
-                >
-                  <img
-                    className="dish-image-backdrop"
-                    src={dishImage}
-                    alt=""
-                    aria-hidden="true"
-                    decoding="async"
-                  />
-                  <img
-                    className="dish-image-main"
-                    src={dishImage}
-                    alt=""
-                    decoding="async"
-                  />
-                  {pageNumber === 1 && (
-                    <span className="dish-ribbon">Kitchen favourite</span>
-                  )}
-                </button>
-
-                <div className="book-page-body">
-                  <button
-                    className="dish-name"
-                    type="button"
-                    onClick={() => onSelectDish(dish)}
-                  >
-                    {dish.name}
-                  </button>
-                  <div className="dish-card-bottom">
-                    <span className="dish-price">
-                      Rs. {dish.price}
-                      <small>{dish.portions.length > 1 ? " / single" : ""}</small>
-                    </span>
-                    <button
-                      className="icon-button add-button"
-                      type="button"
-                      onClick={() => onSelectDish(dish)}
-                      aria-label={`Add ${dish.name} to an order`}
+              <div className="book-ingredients-box">
+                <h3>Key Ingredients</h3>
+                <ul className="book-ingredients-list">
+                  {currentDish.ingredients.map((item, idx) => (
+                    <li
+                      className="book-ingredient-item"
+                      key={item}
+                      style={{ "--ing-delay": `${idx * 45}ms` } as CSSProperties}
                     >
-                      <Plus size={18} aria-hidden="true" />
-                    </button>
+                      <Leaf size={13} aria-hidden="true" />
+                      <span>{item}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+
+              <div className="book-nutrition-box" aria-label="Nutrition per serving">
+                <h3>Nutrition per serving</h3>
+                <div className="book-nutrition-grid">
+                  <div><span>Calories</span><strong>{currentDish.nutrition.calories} kcal</strong></div>
+                  <div><span>Protein</span><strong>{currentDish.nutrition.protein}</strong></div>
+                  <div><span>Carbs</span><strong>{currentDish.nutrition.carbs}</strong></div>
+                  <div><span>Fat</span><strong>{currentDish.nutrition.fat}</strong></div>
+                </div>
+              </div>
+            </div>
+
+            <div className="book-page-footer-note">
+              <span>Prepared fresh to order · Prices in NPR</span>
+              <span>No. {String(safeIndex + 1).padStart(2, "0")}</span>
+            </div>
+          </section>
+
+          {/* Right Page: Product Image & Order Details */}
+          <section className="book-page book-page-right book-product-page" aria-label={`${currentDish.name} order details`}>
+            <div className="book-page-meta">
+              <span>Signature Plate</span>
+              <span>Order</span>
+            </div>
+
+            <button
+              className="dish-image-button book-image-button"
+              type="button"
+              onClick={() => onSelectDish(currentDish)}
+              aria-label={`View ${currentDish.name}`}
+            >
+              <img
+                className="dish-image-backdrop"
+                src={dishImage}
+                alt=""
+                aria-hidden="true"
+                decoding="async"
+              />
+              <img
+                className="dish-image-main"
+                src={dishImage}
+                alt={currentDish.name}
+                decoding="async"
+              />
+              {safeIndex === 0 && (
+                <span className="dish-ribbon">Kitchen favourite</span>
+              )}
+            </button>
+
+            <div className="book-page-body">
+              <div className="book-order-summary">
+                <div>
+                  <span className="book-order-label">Price</span>
+                  <div className="dish-price book-order-price">
+                    Rs. {currentDish.price}
+                    <small>{currentDish.portions.length > 1 ? " / single" : ""}</small>
                   </div>
                 </div>
-              </article>
-            );
-          })}
-          {!isSinglePage && currentDishes.length === 1 && (
-            <div className="book-page book-page-right book-page-colophon" aria-hidden="true">
-              <p className="eyebrow">uchi Kitchen</p>
-              <h3>Crafted fresh for your table.</h3>
-              <p>Tap any dish to choose your portion and send your order straight to our kitchen.</p>
+                <button
+                  className="button button-primary hallmark-btn book-order-cta"
+                  type="button"
+                  onClick={() => onSelectDish(currentDish)}
+                >
+                  <Plus size={16} aria-hidden="true" />
+                  Add to order
+                </button>
+              </div>
             </div>
-          )}
+          </section>
         </div>
       </div>
 
@@ -196,23 +226,23 @@ export function MenuBookFlip({ dishes, onSelectDish, onSwitchToGrid }: MenuBookF
           className="book-nav-button"
           type="button"
           onClick={goPrev}
-          disabled={safeSpreadIndex === 0}
+          disabled={safeIndex === 0}
         >
           <ChevronLeft size={16} aria-hidden="true" />
           Previous
         </button>
 
-        <div className="book-dots" role="tablist" aria-label="Book pages">
-          {Array.from({ length: totalSpreads }).map((_, index) => (
+        <div className="book-dots" role="tablist" aria-label="Menu book dishes">
+          {dishes.map((dishItem, index) => (
             <button
-              key={index}
+              key={dishItem.id}
               type="button"
               role="tab"
-              aria-selected={index === safeSpreadIndex}
-              aria-label={`Go to spread ${index + 1}`}
-              className={`book-dot${index === safeSpreadIndex ? " is-active" : ""}`}
+              aria-selected={index === safeIndex}
+              aria-label={`Go to ${dishItem.name}`}
+              className={`book-dot${index === safeIndex ? " is-active" : ""}`}
               onClick={() =>
-                triggerFlip(index, index > safeSpreadIndex ? "next" : "prev")
+                triggerFlip(index, index > safeIndex ? "next" : "prev")
               }
             />
           ))}
@@ -222,7 +252,7 @@ export function MenuBookFlip({ dishes, onSelectDish, onSwitchToGrid }: MenuBookF
           className="book-nav-button"
           type="button"
           onClick={goNext}
-          disabled={safeSpreadIndex >= totalSpreads - 1}
+          disabled={safeIndex >= totalPages - 1}
         >
           Next
           <ChevronRight size={16} aria-hidden="true" />
@@ -231,4 +261,3 @@ export function MenuBookFlip({ dishes, onSelectDish, onSwitchToGrid }: MenuBookF
     </div>
   );
 }
-

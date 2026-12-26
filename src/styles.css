@@ -640,26 +640,174 @@ h1, h2, h3 { font-family: var(--serif); font-weight: 500; }
   flex: 1;
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
+  justify-content: flex-end;
   gap: 10px;
   padding-top: 14px;
 }
-.book-page-colophon {
-  justify-content: center;
-  align-items: flex-start;
-  padding: 36px;
-  background: radial-gradient(circle at top right, #f9efe5, #fffdf9);
+.book-ingredients-page {
+  justify-content: space-between;
 }
-.book-page-colophon h3 {
-  margin: 0 0 10px;
-  font-size: 26px;
+.book-ingredients-content {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.book-ingredients-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0;
   color: var(--red);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .07em;
+  text-transform: uppercase;
 }
-.book-page-colophon p:last-child {
+.book-dish-heading {
+  margin: 0;
+  color: var(--ink);
+  font: 600 clamp(24px, 2.3vw, 30px)/1.15 var(--serif);
+}
+.book-dish-summary {
   margin: 0;
   color: var(--muted);
-  font-size: 13px;
-  line-height: 1.6;
+  font: italic 14px/1.55 var(--serif);
+}
+.book-ingredients-box {
+  margin-top: 4px;
+  padding: 14px 16px;
+  border: 1px solid #eadccf;
+  border-radius: 14px;
+  background: rgb(255 255 255 / 72%);
+}
+.book-ingredients-box h3 {
+  margin: 0 0 10px;
+  color: var(--ink);
+  font: 700 11px/1 "DM Sans", sans-serif;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+.book-ingredients-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.book-ingredient-item {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  color: #4b3e35;
+  font-size: 12px;
+  font-weight: 500;
+  animation: ingredientFadeIn .36s cubic-bezier(.22, 1, .36, 1) var(--ing-delay, 0ms) both;
+}
+.book-ingredient-item svg {
+  flex-shrink: 0;
+  color: var(--green);
+}
+.book-page-footer-note {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 16px;
+  padding-top: 10px;
+  border-top: 1px solid #efe4d8;
+  color: var(--muted);
+  font-size: 11px;
+}
+.book-order-summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-top: 12px;
+  border-top: 1px solid #efe4d8;
+}
+.book-order-label {
+  display: block;
+  color: var(--muted);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+}
+.book-order-price {
+  font-size: 21px;
+}
+.book-order-cta {
+  min-height: 40px;
+  padding: 0 18px;
+  border-radius: 999px;
+}
+.dialog-ingredients {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 12px;
+}
+.dialog-ingredient-pill {
+  padding: 4px 10px;
+  border: 1px solid #e6d8ca;
+  border-radius: 999px;
+  background: #fff9f3;
+  color: #5b4d43;
+  font-size: 11px;
+  font-weight: 500;
+}
+.book-nutrition-box {
+  padding: 12px 14px;
+  border: 1px solid #eadccf;
+  border-radius: 14px;
+  background: rgb(249 242 234 / 75%);
+}
+.book-nutrition-box h3 {
+  margin: 0 0 8px;
+  color: var(--ink);
+  font: 700 10px/1 "DM Sans", sans-serif;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+.book-nutrition-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+}
+.book-nutrition-grid > div {
+  display: grid;
+  gap: 2px;
+  padding: 6px 8px;
+  border-radius: 8px;
+  background: #fffdf9;
+  border: 1px solid #efe4d8;
+}
+.book-nutrition-grid span {
+  color: var(--muted);
+  font-size: 10px;
+}
+.book-nutrition-grid strong {
+  color: var(--ink);
+  font-size: 12px;
+  font-weight: 700;
+}
+.dialog-nutrition-strip {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+  margin-top: 10px;
+  padding: 8px 10px;
+  border: 1px solid #eadccf;
+  border-radius: 10px;
+  background: #fbf4ed;
+  text-align: center;
+  color: var(--muted);
+  font-size: 11px;
+}
+.dialog-nutrition-strip strong {
+  color: var(--ink);
 }
 .book-controls {
   max-width: 860px;
@@ -811,12 +959,16 @@ h1, h2, h3 { font-family: var(--serif); font-weight: 500; }
   to { opacity: 1; transform: translate3d(0, 0, 0); }
 }
 @keyframes bookFlipNext {
-  0% { opacity: .68; transform: rotateY(-14deg) scale(.985); }
+  0% { opacity: .62; transform: rotateY(-20deg) scale(.98); }
   100% { opacity: 1; transform: rotateY(0deg) scale(1); }
 }
 @keyframes bookFlipPrev {
-  0% { opacity: .68; transform: rotateY(14deg) scale(.985); }
+  0% { opacity: .62; transform: rotateY(20deg) scale(.98); }
   100% { opacity: 1; transform: rotateY(0deg) scale(1); }
+}
+@keyframes ingredientFadeIn {
+  from { opacity: 0; transform: translate3d(-8px, 0, 0); }
+  to { opacity: 1; transform: translate3d(0, 0, 0); }
 }
 @keyframes coffeeStreamFlow {
   from { stroke-dashoffset: 0; }
@@ -1090,11 +1242,126 @@ h1, h2, h3 { font-family: var(--serif); font-weight: 500; }
   .nepali-mandala { right: -90px; opacity: .55; }
 }
 
+/* ==========================================================================
+   Landing Page: Ultra-Smooth Video Frame-Sequence Exploded Noodle Showcase
+   ========================================================================== */
+
+.noodle-video-track {
+  --header-offset: 76px;
+  position: relative;
+  height: 400vh;
+  background: #0d0a09;
+}
+
+.noodle-video-stage {
+  position: sticky;
+  top: var(--header-offset);
+  height: calc(100vh - var(--header-offset));
+  min-height: 460px;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  overflow: hidden;
+  border-block: 1px solid rgb(211 161 78 / 22%);
+  background: radial-gradient(ellipse at 14% 16%, #3a2c1e 0%, #14110e 48%, #0a0807 100%);
+}
+
+.noodle-video-frame-wrap {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding-inline: clamp(0px, 2vw, 24px);
+  pointer-events: none;
+}
+
+.noodle-video-canvas {
+  width: 100%;
+  height: 100%;
+  max-width: 1480px;
+  object-fit: contain;
+  display: block;
+}
+
+/* Soft edge vignette blends frame corners invisibly into the dark stage */
+.noodle-video-vignette {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(180deg, rgb(12 9 8 / 72%) 0%, rgb(12 9 8 / 0%) 24%, rgb(12 9 8 / 0%) 76%, rgb(12 9 8 / 80%) 100%),
+    linear-gradient(90deg, rgb(12 9 8 / 45%) 0%, transparent 10%, transparent 90%, rgb(12 9 8 / 45%) 100%);
+  pointer-events: none;
+}
+
+/* Minimal floating header overlay */
+.noodle-video-header {
+  position: relative;
+  z-index: 2;
+  padding: clamp(14px, 2.2vh, 26px) clamp(18px, 4vw, 56px) 0;
+  max-width: 560px;
+  pointer-events: none;
+}
+.noodle-video-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0 0 5px;
+  color: #eab982;
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  text-shadow: 0 1px 10px rgb(0 0 0 / 60%);
+}
+.noodle-video-header h2 {
+  margin: 0;
+  color: #fff6ec;
+  font: 600 clamp(22px, 2.8vw, 34px)/1.12 var(--serif);
+  letter-spacing: -.015em;
+  text-shadow: 0 2px 16px rgb(0 0 0 / 65%);
+}
+.noodle-video-note {
+  margin: 5px 0 0;
+  color: rgb(255 244 230 / 80%);
+  font-size: 12.5px;
+  line-height: 1.45;
+  text-shadow: 0 1px 10px rgb(0 0 0 / 70%);
+}
+
+.noodle-video-track.is-reduced {
+  height: auto;
+}
+.noodle-video-track.is-reduced .noodle-video-stage {
+  position: relative;
+  top: 0;
+  height: auto;
+  min-height: 0;
+  aspect-ratio: 16 / 9;
+}
+
+@media (max-width: 640px) {
+  .noodle-video-track {
+    --header-offset: 64px;
+    height: 300vh;
+  }
+  .noodle-video-stage {
+    min-height: 380px;
+  }
+  .noodle-video-header {
+    padding: 12px 16px 0;
+    text-align: center;
+    margin-inline: auto;
+  }
+  .noodle-video-note {
+    font-size: 11.5px;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   [data-reveal] { opacity: 1 !important; transform: none !important; }
   .hero-stagger-1, .hero-stagger-2, .hero-stagger-3, .hero-stagger-4, .hero-stagger-5,
   .header-menu, .book-spread.is-flip-next, .book-spread.is-flip-prev,
-  .coffee-stream-line, .coffee-steam, .nepali-mandala, .diyo-glow { animation: none !important; }
+  .coffee-stream-line, .coffee-steam, .nepali-mandala, .diyo-glow,
+  .book-ingredient-item { animation: none !important; }
   .hero-bg, .welcome-image-frame { transform: none !important; }
   .hallmark-btn::after { display: none; }
 }

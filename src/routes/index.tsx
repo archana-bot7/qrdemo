@@ -3,6 +3,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { useEffect, useRef, type CSSProperties } from "react";
 import { dishes } from "../lib/restaurant";
 import { useReveal } from "../lib/useReveal";
+import { NoodleExplodedShowcase } from "../components/NoodleExplodedShowcase";
 
 export const Route = createFileRoute("/")({
   component: HomePage,
@@ -123,6 +124,8 @@ function HomePage() {
           </div>
         </div>
       </section>
+
+      <NoodleExplodedShowcase />
 
       {signatureDishes.length > 0 && (
         <section className="signature-section content-width" aria-label="Signature dishes">
